@@ -1,0 +1,21 @@
+{
+  "name": "github-manhattan",
+  "displayName": "GitHub Manhattan",
+  "version": "0.1.0",
+  "description": "Walk through any GitHub contribution year as a 3D Manhattan. The more you code, the higher it climbs.",
+  "author": {
+    "name": "nicovlr",
+    "url": "https://github.com/nicovlr"
+  },
+  "homepage": "https://nicovlr.github.io/github-manhattan/",
+  "repository": "https://github.com/nicovlr/github-manhattan",
+  "license": "MIT",
+  "keywords": [
+    "github",
+    "contributions",
+    "threejs",
+    "3d",
+    "city",
+    "webgl"
+  ]
+}

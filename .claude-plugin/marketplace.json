@@ -1,0 +1,15 @@
+{
+  "name": "github-manhattan",
+  "owner": {
+    "name": "nicovlr",
+    "url": "https://github.com/nicovlr"
+  },
+  "description": "Walk through any GitHub contribution year as a 3D Manhattan. The more you code, the higher it climbs.",
+  "plugins": [
+    {
+      "name": "github-manhattan",
+      "source": "./",
+      "description": "Walk through any GitHub contribution year as a 3D Manhattan. The more you code, the higher it climbs."
+    }
+  ]
+}

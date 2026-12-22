@@ -1,0 +1,23 @@
+const FR = {
+  locale: 'fr-FR', tagline: 'Ton année de commits devient Manhattan.', placeholder: 'Pseudo GitHub', go: 'Entrer en ville', demo: 'Visiter la ville démo', demoTag: 'VILLE DÉMO', legend: '53 semaines, 53 rues. 7 jours, 7 avenues. Plus tu codes, plus ça monte.',
+  privacy: 'Contributions publiques uniquement, lues via GitHub et github-contributions-api.', building: 'Construction de l’île…', avenue: 'AV. {0}', site: 'DEMAIN, ICI', contributions: 'contributions en un an', streakAd: 'jours d’affilée', bestAd: 'en une seule journée', activeAd: 'jours actifs',
+  not_found: 'Ce compte GitHub est introuvable.', invalid_user: 'Ce pseudo n’est pas valide.', unavailable: 'GitHub ne répond pas pour l’instant. Réessaie, ou visite la ville démo.', none: '{0} n’a aucune contribution publique sur un an. Il n’y a rien à construire pour l’instant.',
+  walk: 'Marcher', run: 'Courir', jump: 'Sauter, planer', look: 'Regarder', elevator: 'Monter au toit', floors: '{0} étages', down: 'Redescendre', map: 'Plan', light: 'Lumière', photo: 'Carte postale', sound: 'Son', share: 'Copier le lien', copied: 'Lien copié', newCity: 'Autre ville', close: 'Fermer', quality: 'Qualité', q0: 'Légère', q1: 'Équilibrée', q2: 'Haute', on: 'activé', off: 'coupé', day: 'Jour', gold: 'Heure dorée', night: 'Nuit', view: 'Vue aérienne',
+  one: '{0} contribution', many: '{0} contributions', rest: 'Jour de repos, un parc', today: 'Terrain à bâtir', bridge: 'Pont de {0} jours de pause', water: 'Les quais', battery: 'La pointe sud', uptown: 'La pointe nord', visited: '{0} / {1} jours visités', mapHint: 'Choisis un jour, le métro t’y dépose.', best: 'Record : {0}', streak: 'Série : {0} jours', total: '{0} contributions', greet: 'Bons baisers de', splash: 'Plouf ! Retour au quai.', glide: 'Espace pour ouvrir le parapluie', allDone: 'Tu as visité toute ton année.', saved: 'Carte postale enregistrée', actE: 'Action', height: '{0} m',
+};
+const EN: typeof FR = {
+  locale: 'en-US', tagline: 'Your year of commits becomes Manhattan.', placeholder: 'GitHub username', go: 'Enter the city', demo: 'Visit the demo city', demoTag: 'DEMO CITY', legend: '53 weeks, 53 streets. 7 days, 7 avenues. The more you code, the higher it climbs.',
+  privacy: 'Public contributions only, read through GitHub and github-contributions-api.', building: 'Building the island…', avenue: '{0} AV', site: 'TOMORROW, HERE', contributions: 'contributions in a year', streakAd: 'days in a row', bestAd: 'in a single day', activeAd: 'active days',
+  not_found: 'That GitHub account does not exist.', invalid_user: 'That username is not valid.', unavailable: 'GitHub is not answering right now. Try again, or visit the demo city.', none: '{0} has no public contributions in the last year. There is nothing to build yet.',
+  walk: 'Walk', run: 'Run', jump: 'Jump, glide', look: 'Look', elevator: 'Ride to the roof', floors: '{0} floors', down: 'Ride down', map: 'Map', light: 'Light', photo: 'Postcard', sound: 'Sound', share: 'Copy link', copied: 'Link copied', newCity: 'Another city', close: 'Close', quality: 'Quality', q0: 'Light', q1: 'Balanced', q2: 'High', on: 'on', off: 'off', day: 'Day', gold: 'Golden hour', night: 'Night', view: 'Aerial view',
+  one: '{0} contribution', many: '{0} contributions', rest: 'Day off, a park', today: 'Vacant lot', bridge: 'Bridge over a {0}-day break', water: 'The waterfront', battery: 'The southern tip', uptown: 'The northern tip', visited: '{0} / {1} days visited', mapHint: 'Pick a day, the subway drops you there.', best: 'Best: {0}', streak: 'Streak: {0} days', total: '{0} contributions', greet: 'Greetings from', splash: 'Splash! Back to the pier.', glide: 'Space to open the umbrella', allDone: 'You visited your whole year.', saved: 'Postcard saved', actE: 'Action', height: '{0} m',
+};
+export const fr = navigator.language.toLowerCase().startsWith('fr');
+const D = fr ? FR : EN;
+export const t = (k: keyof typeof FR, ...a: (string | number)[]) => D[k].replace(/\{(\d)\}/g, (_, i) => String(a[+i]));
+const fmt = (d: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(D.locale, { ...o, timeZone: 'UTC' }).format(Date.parse(d + 'T00:00:00Z'));
+export const monthName = (d: string) => fmt(d, { month: 'short' }).replace('.', '').toUpperCase();
+export const longDate = (d: string) => fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+export const shortDate = (d: string) => fmt(d, { day: 'numeric', month: 'short' });
+export const weekdayName = (i: number) => fmt(`2023-01-0${i + 1}`, { weekday: 'long' }).toUpperCase();
+export const count = (n: number) => t(n === 1 || (fr && n === 0) ? 'one' : 'many', n.toLocaleString(D.locale));
